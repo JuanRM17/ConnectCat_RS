@@ -15,9 +15,6 @@
                     </div>
                     <div class="flex items-center gap-4">
                         @auth
-                            <a href="{{ url('/dashboard') }}" class="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
-                                Dashboard
-                            </a>
                         @else
                             <a href="{{ route('login') }}" class="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
                                 Log in

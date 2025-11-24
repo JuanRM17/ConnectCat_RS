@@ -33,7 +33,7 @@
     <body class="font-sans antialiased bg-gray-100">
         <div class="flex min-h-screen">
             {{-- Barra lateral fija --}}
-            {{-- @include('layouts.sidebar') --}}
+             @include('layouts.sidebar')
 
             {{-- Contenido principal --}}
             <div class="flex-1 flex flex-col">
