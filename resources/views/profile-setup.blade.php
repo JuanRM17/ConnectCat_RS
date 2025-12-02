@@ -13,7 +13,11 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('feed') }}">
+<<<<<<< HEAD
+                <i class="bi bi-chat-dots-fill text-primary"></i> ConnectCat
+=======
                 <img src="{{ asset('images/logo.png') }}" alt="ConnectCat" class="d-inline-block" style="height: 32px; margin-right: 8px;"> ConnectCat
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </a>
         </div>
     </nav>
@@ -62,6 +66,11 @@
                                     <label class="form-label">Sitio web</label>
                                     <input type="url" name="website" class="form-control" value="{{ old('website') }}">
                                 </div>
+<<<<<<< HEAD
+                                <div class="col-12">
+                                    <label class="form-label">Avatar (opcional)</label>
+                                    <input type="file" name="avatar" class="form-control">
+=======
                                 <div class="col-md-6">
                                     <label class="form-label">Foto de perfil</label>
                                     <input type="file" name="foto_perfil" id="foto_perfil" class="form-control" accept="image/*">
@@ -75,6 +84,7 @@
                                     <div class="mt-2" id="preview_portada" style="display: none;">
                                         <img src="" alt="Preview" class="img-thumbnail" style="max-width: 200px; max-height: 100px;">
                                     </div>
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
                                 </div>
                             </div>
 
@@ -94,6 +104,8 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.4/dist/js/bootstrap.bundle.min.js"></script>
+<<<<<<< HEAD
+=======
     <script>
         // Preview de foto de perfil
         document.getElementById('foto_perfil').addEventListener('change', function(e) {
@@ -123,5 +135,6 @@
             }
         });
     </script>
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
 </body>
 </html>

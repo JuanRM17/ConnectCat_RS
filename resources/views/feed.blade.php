@@ -13,7 +13,11 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('feed') }}">
+<<<<<<< HEAD
+                <i class="bi bi-chat-dots-fill text-primary"></i> ConnectCat
+=======
                 <img src="{{ asset('images/logo.png') }}" alt="ConnectCat" class="d-inline-block" style="height: 32px; margin-right: 8px;"> ConnectCat
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -79,6 +83,28 @@
                     </div>
                 </div>
 
+<<<<<<< HEAD
+                <!-- Formulario para crear publicación -->
+                <div class="card mb-4 shadow-sm border-0">
+                    <div class="card-body">
+                        <div class="d-flex gap-3">
+                            <img src="https://ui-avatars.com/api/?name=Tu+Nombre&background=random" 
+                                 alt="Tu avatar" class="rounded-circle flex-shrink-0" width="48" height="48">
+                            <div class="flex-grow-1">
+                                <textarea class="form-control form-control-lg border-0 ps-0" 
+                                          placeholder="¿En qué estás pensando?" rows="3" style="resize: none;"></textarea>
+                                <div class="d-flex justify-content-end gap-2 mt-3 pt-3 border-top">
+                                    <button class="btn btn-sm btn-light text-muted">
+                                        <i class="bi bi-image"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-muted">
+                                        <i class="bi bi-emoji-smile"></i>
+                                    </button>
+                                    <button class="btn btn-primary rounded-pill px-4">Publicar</button>
+                                </div>
+                            </div>
+                        </div>
+=======
                 <!-- Mensajes de éxito/error -->
                 @if(session('success'))
                     <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -125,10 +151,97 @@
                                 </div>
                             </div>
                         </form>
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
                     </div>
                 </div>
 
                 <!-- Publicaciones -->
+<<<<<<< HEAD
+                <div class="card mb-3 shadow-sm border-0">
+                    <div class="card-body">
+                        <div class="d-flex gap-3 mb-3">
+                            <img src="https://ui-avatars.com/api/?name=Juan+Carlos&background=random" 
+                                 alt="Juan Carlos" class="rounded-circle flex-shrink-0" width="48" height="48">
+                            <div class="flex-grow-1">
+                                <strong>Juan Carlos</strong>
+                                <small class="text-muted d-block">@juan.carlos • Hace 2 horas</small>
+                            </div>
+                            <button class="btn btn-sm btn-light">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                        </div>
+                        <p class="card-text mb-3">Acabo de terminar un proyecto increíble con Laravel. ¡Los componentes de Blade son fantásticos! 🚀</p>
+                        <div class="ratio ratio-16x9 mb-3 bg-secondary rounded" style="background: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500') center/cover;"></div>
+                        <div class="d-flex justify-content-between text-muted small">
+                            <button class="btn btn-sm btn-light text-muted">
+                                <i class="bi bi-heart"></i> 234
+                            </button>
+                            <button class="btn btn-sm btn-light text-muted">
+                                <i class="bi bi-chat"></i> 45
+                            </button>
+                            <button class="btn btn-sm btn-light text-muted">
+                                <i class="bi bi-share"></i> 12
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3 shadow-sm border-0">
+                    <div class="card-body">
+                        <div class="d-flex gap-3 mb-3">
+                            <img src="https://ui-avatars.com/api/?name=María+López&background=random" 
+                                 alt="María López" class="rounded-circle flex-shrink-0" width="48" height="48">
+                            <div class="flex-grow-1">
+                                <strong>María López</strong>
+                                <small class="text-muted d-block">@maria.lopez • Hace 4 horas</small>
+                            </div>
+                            <button class="btn btn-sm btn-light">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                        </div>
+                        <p class="card-text mb-0">Tips para optimizar tu CSS y mejorar el rendimiento de tu sitio web. #WebDevelopment #CSS #Performance</p>
+                        <div class="d-flex justify-content-between text-muted small mt-3">
+                            <button class="btn btn-sm btn-light text-muted">
+                                <i class="bi bi-heart"></i> 567
+                            </button>
+                            <button class="btn btn-sm btn-light text-muted">
+                                <i class="bi bi-chat"></i> 89
+                            </button>
+                            <button class="btn btn-sm btn-light text-muted">
+                                <i class="bi bi-share"></i> 34
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3 shadow-sm border-0">
+                    <div class="card-body">
+                        <div class="d-flex gap-3 mb-3">
+                            <img src="https://ui-avatars.com/api/?name=Pedro+García&background=random" 
+                                 alt="Pedro García" class="rounded-circle flex-shrink-0" width="48" height="48">
+                            <div class="flex-grow-1">
+                                <strong>Pedro García</strong>
+                                <small class="text-muted d-block">@pedro.garcia • Hace 6 horas</small>
+                            </div>
+                            <button class="btn btn-sm btn-light">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                        </div>
+                        <p class="card-text mb-0">Configurando mi nueva máquina de desarrollo con Docker. ¡Qué fácil es tener un entorno consistente! 🐳</p>
+                        <div class="d-flex justify-content-between text-muted small mt-3">
+                            <button class="btn btn-sm btn-light text-muted">
+                                <i class="bi bi-heart"></i> 432
+                            </button>
+                            <button class="btn btn-sm btn-light text-muted">
+                                <i class="bi bi-chat"></i> 67
+                            </button>
+                            <button class="btn btn-sm btn-light text-muted">
+                                <i class="bi bi-share"></i> 23
+                            </button>
+                        </div>
+                    </div>
+                </div>
+=======
                 @forelse($publicaciones as $publicacion)
                     <div class="card mb-3 shadow-sm border-0">
                         <div class="card-body">
@@ -226,6 +339,7 @@
                         </div>
                     </div>
                 @endforelse
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </div>
 
             <!-- Sidebar (componente dedicado) -->

@@ -29,6 +29,12 @@ class User extends Authenticatable
         'apellido1',
         'apellido2',
         'fecha_nacimiento',
+<<<<<<< HEAD
+    ];
+
+    protected $hidden = [
+        //'contrasena',
+=======
         'foto_perfil',
         'foto_portada',
         'seguidores_count',
@@ -37,6 +43,7 @@ class User extends Authenticatable
 
     protected $hidden = [
         'contrasena',
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
         'remember_token'
     ];
 
@@ -48,13 +55,21 @@ class User extends Authenticatable
 
 
     /**
+<<<<<<< HEAD
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+=======
      * Get the password for authentication.
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
      */
     public function getAuthPassword()
     {
         return $this->contrasena;
     }
 
+<<<<<<< HEAD
+=======
 
 
     /**
@@ -143,14 +158,20 @@ class User extends Authenticatable
     /**
      * Get the attributes that should be cast.
      */
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
+<<<<<<< HEAD
+            //'contrasena' => 'hashed',
+            'fecha_nacimiento' => 'date',
+=======
             'contrasena' => 'hashed',
             'fecha_nacimiento' => 'date',
             'seguidores_count' => 'integer',
             'seguidos_count' => 'integer',
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
         ];
     }
 }

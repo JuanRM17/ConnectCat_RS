@@ -19,6 +19,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+<<<<<<< HEAD
+        //
+=======
         // View Composer for Feed Sidebar
         \Illuminate\Support\Facades\View::composer('components.feed-sidebar', function ($view) {
             $suggestedUsers = [];
@@ -34,5 +37,6 @@ class AppServiceProvider extends ServiceProvider
             }
             $view->with('suggestedUsers', $suggestedUsers);
         });
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
     }
 }

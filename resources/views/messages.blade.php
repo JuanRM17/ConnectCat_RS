@@ -113,7 +113,11 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
         <div class="container-fluid">
             <a class="navbar-brand fw-bold" href="{{ route('feed') }}">
+<<<<<<< HEAD
+                <i class="bi bi-chat-dots-fill text-primary"></i> ConnectCat
+=======
                 <img src="{{ asset('images/logo.png') }}" alt="ConnectCat" class="d-inline-block" style="height: 32px; margin-right: 8px;"> ConnectCat
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -198,6 +202,105 @@
             </div>
 
             <!-- Conversaciones -->
+<<<<<<< HEAD
+            <div class="conversation-item active" onclick="selectConversation(this)">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3 flex-grow-1">
+                        <img src="https://ui-avatars.com/api/?name=Juan+Carlos&background=random" 
+                             alt="Juan Carlos" class="rounded-circle" width="48" height="48">
+                        <div class="flex-grow-1 min-width-0">
+                            <div class="d-flex justify-content-between">
+                                <strong class="d-block">Juan Carlos</strong>
+                                <small class="text-muted">Ahora</small>
+                            </div>
+                            <small class="text-muted text-truncate d-block">Claro, nos vemos en la reunión de.....</small>
+                        </div>
+                    </div>
+                    <span class="badge bg-primary rounded-pill ms-2">1</span>
+                </div>
+            </div>
+
+            <div class="conversation-item" onclick="selectConversation(this)">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3 flex-grow-1">
+                        <img src="https://ui-avatars.com/api/?name=María+López&background=random" 
+                             alt="María López" class="rounded-circle" width="48" height="48">
+                        <div class="flex-grow-1 min-width-0">
+                            <div class="d-flex justify-content-between">
+                                <strong class="d-block">María López</strong>
+                                <small class="text-muted">Hace 2h</small>
+                            </div>
+                            <small class="text-muted text-truncate d-block">¡Me encanta tu publicación sobre CSS!</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conversation-item" onclick="selectConversation(this)">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3 flex-grow-1">
+                        <img src="https://ui-avatars.com/api/?name=Pedro+García&background=random" 
+                             alt="Pedro García" class="rounded-circle" width="48" height="48">
+                        <div class="flex-grow-1 min-width-0">
+                            <div class="d-flex justify-content-between">
+                                <strong class="d-block">Pedro García</strong>
+                                <small class="text-muted">Ayer</small>
+                            </div>
+                            <small class="text-muted text-truncate d-block">¿Ya viste el nuevo framework?</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conversation-item" onclick="selectConversation(this)">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3 flex-grow-1">
+                        <img src="https://ui-avatars.com/api/?name=Ana+Martínez&background=random" 
+                             alt="Ana Martínez" class="rounded-circle" width="48" height="48">
+                        <div class="flex-grow-1 min-width-0">
+                            <div class="d-flex justify-content-between">
+                                <strong class="d-block">Ana Martínez</strong>
+                                <small class="text-muted">Hace 3d</small>
+                            </div>
+                            <small class="text-muted text-truncate d-block">¿Tienes tiempo para hablar sobre el proyecto?</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conversation-item" onclick="selectConversation(this)">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3 flex-grow-1">
+                        <img src="https://ui-avatars.com/api/?name=Carlos+López&background=random" 
+                             alt="Carlos López" class="rounded-circle" width="48" height="48">
+                        <div class="flex-grow-1 min-width-0">
+                            <div class="d-flex justify-content-between">
+                                <strong class="d-block">Carlos López</strong>
+                                <small class="text-muted">Hace 1s</small>
+                            </div>
+                            <small class="text-muted text-truncate d-block">Estoy en directo ahora mismo</small>
+                        </div>
+                    </div>
+                    <span class="badge bg-success rounded-pill ms-2" style="width: 8px; height: 8px;"></span>
+                </div>
+            </div>
+
+            <div class="conversation-item" onclick="selectConversation(this)">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3 flex-grow-1">
+                        <img src="https://ui-avatars.com/api/?name=Sofía+Ruiz&background=random" 
+                             alt="Sofía Ruiz" class="rounded-circle" width="48" height="48">
+                        <div class="flex-grow-1 min-width-0">
+                            <div class="d-flex justify-content-between">
+                                <strong class="d-block">Sofía Ruiz</strong>
+                                <small class="text-muted">Hace 5d</small>
+                            </div>
+                            <small class="text-muted text-truncate d-block">Gracias por la recomendación</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+=======
             @forelse($seguidos as $seguido)
                 <div class="conversation-item {{ (isset($selectedUser) && $selectedUser->id_usuario == $seguido->id_usuario) ? 'active' : '' }}" 
                      onclick="window.location.href='{{ route('messages', ['id' => $seguido->id_usuario]) }}'">
@@ -226,12 +329,31 @@
                     <a href="{{ route('feed') }}" class="btn btn-primary btn-sm">Buscar personas</a>
                 </div>
             @endforelse
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
         </div>
 
         <!-- Ventana de Chat -->
         <div class="chat-window">
             <!-- Encabezado del Chat -->
             <div class="chat-header d-flex justify-content-between align-items-center">
+<<<<<<< HEAD
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-sm btn-light d-lg-none" onclick="toggleConversationsList()">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <img src="https://ui-avatars.com/api/?name=Juan+Carlos&background=random" 
+                         alt="Juan Carlos" class="rounded-circle" width="40" height="40">
+                    <div>
+                        <h6 class="mb-0">Juan Carlos</h6>
+                        <small class="text-muted">@juan.carlos</small>
+                    </div>
+                </div>
+                <div class="btn-group" role="group">
+                    <button class="btn btn-sm btn-light">
+                        <i class="bi bi-info-circle"></i>
+                    </button>
+                </div>
+=======
                 @if($selectedUser)
                     <div class="d-flex align-items-center gap-3">
                         <button class="btn btn-sm btn-light d-lg-none" onclick="toggleConversationsList()">
@@ -253,10 +375,57 @@
                         <h6 class="mb-0">Selecciona una conversación</h6>
                     </div>
                 @endif
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </div>
 
             <!-- Mensajes -->
             <div class="chat-messages">
+<<<<<<< HEAD
+                <div class="message-group received">
+                    <div>
+                        <div class="message-bubble received">
+                            Hola, ¿cómo estás?
+                        </div>
+                        <div class="message-time">Hace 10 minutos</div>
+                    </div>
+                </div>
+
+                <div class="message-group received">
+                    <div>
+                        <div class="message-bubble received">
+                            ¿Ya revisaste el código que envié?
+                        </div>
+                        <div class="message-time">Hace 8 minutos</div>
+                    </div>
+                </div>
+
+                <div class="message-group sent">
+                    <div>
+                        <div class="message-bubble sent">
+                            Sí, me pareció muy bueno
+                        </div>
+                        <div class="message-time">Hace 5 minutos</div>
+                    </div>
+                </div>
+
+                <div class="message-group sent">
+                    <div>
+                        <div class="message-bubble sent">
+                            Tenemos que hacer algunos ajustes
+                        </div>
+                        <div class="message-time">Hace 4 minutos</div>
+                    </div>
+                </div>
+
+                <div class="message-group received">
+                    <div>
+                        <div class="message-bubble received">
+                            Claro, nos vemos en la reunión de mañana
+                        </div>
+                        <div class="message-time">Ahora</div>
+                    </div>
+                </div>
+=======
                 @if($selectedUser)
                     @forelse($messages as $mensaje)
                         <div class="message-group {{ $mensaje->id_emisor == Auth::id() ? 'sent' : 'received' }}">
@@ -282,10 +451,25 @@
                         <p>Selecciona una conversación para comenzar a chatear</p>
                     </div>
                 @endif
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </div>
 
             <!-- Área de Entrada -->
             <div class="chat-input-area">
+<<<<<<< HEAD
+                <div class="input-group">
+                    <button class="btn btn-light" type="button">
+                        <i class="bi bi-paperclip"></i>
+                    </button>
+                    <input type="text" class="form-control border" placeholder="Escribe un mensaje...">
+                    <button class="btn btn-light" type="button">
+                        <i class="bi bi-emoji-smile"></i>
+                    </button>
+                    <button class="btn btn-primary" type="button">
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+                </div>
+=======
                 @if($selectedUser)
                     <form action="{{ route('messages.store') }}" method="POST" class="input-group">
                         @csrf
@@ -316,6 +500,7 @@
                         </button>
                     </div>
                 @endif
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </div>
         </div>
     </div>

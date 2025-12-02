@@ -67,13 +67,21 @@ class RegisteredUserController extends Controller
 public function store(Request $request): RedirectResponse
 {
     try {
+<<<<<<< HEAD
+
+=======
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
         $request->validate([
             'usuario' => ['required', 'string', 'max:50', 'unique:'.User::class],
             'email' => ['required', 'string', 'email', 'max:100', 'unique:'.User::class],
             'nombre' => ['required', 'string', 'max:50'],
             'apellido1' => ['required', 'string', 'max:50'],
             'apellido2' => ['nullable', 'string', 'max:50'],
+<<<<<<< HEAD
+            'fecha_nacimiento' => ['nullable', 'date'],
+=======
             'fecha_nacimiento' => ['required', 'date'],
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             'contrasena' => ['required', 'string', 'min:4'],
         ]);
 
@@ -84,13 +92,31 @@ public function store(Request $request): RedirectResponse
             'apellido1' => $request->apellido1,
             'apellido2' => $request->apellido2,
             'fecha_nacimiento' => $request->fecha_nacimiento,
+<<<<<<< HEAD
+            'contrasena' => Hash::make($request->contrasena),
+=======
             'contrasena' => $request->contrasena, // Model will hash via setPasswordAttribute
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
         ]);
 
         event(new Registered($user));
 
         Auth::login($user);
 
+<<<<<<< HEAD
+        return redirect(route('dashboard', absolute: false));
+
+    } catch (ValidationException $e) {
+
+        // ¡ERROR DE VALIDACIÓN!
+        dd($e->errors());
+
+    } catch (\Exception $e) {
+
+        // ¡ERROR DE BASE DE DATOS O MODELO!
+        dd($e->getMessage());
+
+=======
         return redirect(route('profile.setup', absolute: false));
 
     } catch (ValidationException $e) {
@@ -98,6 +124,7 @@ public function store(Request $request): RedirectResponse
     } catch (\Exception $e) {
         \Log::error('Registration error: ' . $e->getMessage());
         return back()->withErrors(['error' => 'Error al registrar usuario. Por favor intenta de nuevo.'])->withInput();
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
     }
 }
 }

@@ -3,6 +3,13 @@
     {{-- Búsqueda --}}
     <div class="card mb-3 shadow-sm">
         <div class="card-body">
+<<<<<<< HEAD
+            <div class="input-group">
+                <input type="text" class="form-control rounded-3" placeholder="Buscar usuarios, posts..." aria-label="Buscar">
+                <button class="btn btn-outline-secondary" type="button" id="button-addon2">
+                    <i class="bi bi-search"></i>
+                </button>
+=======
             <div class="position-relative">
                 <div class="input-group">
                     <input type="text" 
@@ -22,10 +29,25 @@
                      style="display: none; z-index: 1000; max-height: 400px; overflow-y: auto;">
                     <div id="searchResultsContent"></div>
                 </div>
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </div>
         </div>
     </div>
 
+<<<<<<< HEAD
+    {{-- Información del usuario --}}
+    @auth
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=random" 
+                         alt="{{ Auth::user()->name }}" class="rounded-circle me-3" width="48" height="48">
+                    <div>
+                        <h6 class="mb-0">{{ Auth::user()->name }}</h6>
+                        <small class="text-muted">@{{ strtolower(str_replace(' ', '.', Auth::user()->name)) }}</small>
+                    </div>
+                </div>
+=======
     <style>
         #searchResults .search-result-item {
             padding: 12px 16px;
@@ -181,6 +203,7 @@
                 <x-user-avatar size="80" class="mb-3" />
                 <h5 class="card-title mb-1">{{ Auth::user()->name }}</h5>
                 <p class="text-muted small mb-3">@{{ Auth::user()->usuario ?? strtolower(str_replace(' ', '.', Auth::user()->name)) }}</p>
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
                 <div class="row text-center small mb-3">
                     <div class="col">
                         <strong>24</strong>
@@ -202,6 +225,56 @@
         </div>
     @endauth
 
+<<<<<<< HEAD
+    {{-- Tendencias --}}
+    <div class="card mb-3 shadow-sm">
+        <div class="card-header bg-light">
+            <h6 class="mb-0">📈 Tendencias</h6>
+        </div>
+        <div class="card-body p-0">
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action px-3 py-2 border-0">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <strong class="d-block">#Laravel</strong>
+                            <small class="text-muted">45.2K posts</small>
+                        </div>
+                        <span class="text-muted">🔥</span>
+                    </div>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action px-3 py-2 border-0">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <strong class="d-block">#WebDevelopment</strong>
+                            <small class="text-muted">32.1K posts</small>
+                        </div>
+                        <span class="text-muted">🔥</span>
+                    </div>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action px-3 py-2 border-0">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <strong class="d-block">#Programación</strong>
+                            <small class="text-muted">28.7K posts</small>
+                        </div>
+                        <span class="text-muted">🔥</span>
+                    </div>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action px-3 py-2 border-0">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <strong class="d-block">#PHP</strong>
+                            <small class="text-muted">19.5K posts</small>
+                        </div>
+                        <span class="text-muted">🔥</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+=======
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
     {{-- Usuarios sugeridos --}}
     <div class="card mb-3 shadow-sm">
         <div class="card-header bg-light">
@@ -209,6 +282,50 @@
         </div>
         <div class="card-body p-0">
             <div class="list-group list-group-flush">
+<<<<<<< HEAD
+                <div class="list-group-item px-3 py-2 border-0">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="d-flex align-items-center">
+                            <img src="https://ui-avatars.com/api/?name=Juan+Carlos&background=random" 
+                                 alt="Juan Carlos" class="rounded-circle me-2" width="32" height="32">
+                            <div class="small">
+                                <strong class="d-block">Juan Carlos</strong>
+                                <span class="text-muted">@juan.carlos</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-primary rounded-pill">Seguir</button>
+                    </div>
+                    <small class="text-muted">Desarrollador Full Stack</small>
+                </div>
+                <div class="list-group-item px-3 py-2 border-0">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="d-flex align-items-center">
+                            <img src="https://ui-avatars.com/api/?name=María+López&background=random" 
+                                 alt="María López" class="rounded-circle me-2" width="32" height="32">
+                            <div class="small">
+                                <strong class="d-block">María López</strong>
+                                <span class="text-muted">@maria.lopez</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-primary rounded-pill">Seguir</button>
+                    </div>
+                    <small class="text-muted">Frontend Developer</small>
+                </div>
+                <div class="list-group-item px-3 py-2 border-0">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="d-flex align-items-center">
+                            <img src="https://ui-avatars.com/api/?name=Pedro+García&background=random" 
+                                 alt="Pedro García" class="rounded-circle me-2" width="32" height="32">
+                            <div class="small">
+                                <strong class="d-block">Pedro García</strong>
+                                <span class="text-muted">@pedro.garcia</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-primary rounded-pill">Seguir</button>
+                    </div>
+                    <small class="text-muted">DevOps Engineer</small>
+                </div>
+=======
                 @foreach($suggestedUsers as $user)
                     <div class="list-group-item px-3 py-2 border-0">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -224,8 +341,29 @@
                         <small class="text-muted">{{ $user->bio ?? 'Sin biografía' }}</small>
                     </div>
                 @endforeach
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </div>
         </div>
     </div>
 
+<<<<<<< HEAD
+    {{-- Pie de página --}}
+    <div class="card shadow-sm">
+        <div class="card-body small text-muted">
+            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                <a href="#" class="text-decoration-none text-muted">Acerca de</a>
+                <span class="mx-1">•</span>
+                <a href="#" class="text-decoration-none text-muted">Privacidad</a>
+                <span class="mx-1">•</span>
+                <a href="#" class="text-decoration-none text-muted">Términos</a>
+                <span class="mx-1">•</span>
+                <a href="#" class="text-decoration-none text-muted">Ayuda</a>
+            </div>
+            <div class="text-center mt-2">
+                <small>&copy; 2025 ConnectCat. Todos los derechos reservados.</small>
+            </div>
+        </div>
+    </div>
+=======
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
 </aside>

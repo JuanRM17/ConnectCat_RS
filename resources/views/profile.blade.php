@@ -14,7 +14,11 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('feed') }}">
+<<<<<<< HEAD
+                <i class="bi bi-chat-dots-fill text-primary"></i> ConnectCat
+=======
                 <img src="{{ asset('images/logo.png') }}" alt="ConnectCat" class="d-inline-block" style="height: 32px; margin-right: 8px;"> ConnectCat
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -82,6 +86,38 @@
     <div class="container py-4">
         <div class="row">
             <!-- Contenido Principal del Perfil -->
+<<<<<<< HEAD
+            <div class="col-lg-8">
+                <!-- Portada y Avatar -->
+                <div class="card mb-4 shadow-sm border-0 overflow-hidden">
+                    <!-- Banner de portada -->
+                    <div style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start" style="margin-top: -100px; position: relative; z-index: 10;">
+                            <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=random&size=128" 
+                                 alt="{{ Auth::user()->name }}" class="rounded-circle border border-4 border-white" width="128" height="128">
+                            <button class="btn btn-outline-primary rounded-pill">
+                                <i class="bi bi-pencil"></i> Editar perfil
+                            </button>
+                        </div>
+
+                        <div class="mt-3">
+                            <h2 class="mb-0 fw-bold">{{ Auth::user()->name }}</h2>
+                            <p class="text-muted mb-3">@{{ strtolower(str_replace(' ', '.', Auth::user()->name)) }}</p>
+                            
+                            <p class="mb-3">
+                                <i class="bi bi-geo-alt"></i> España
+                                <span class="mx-2">•</span>
+                                <i class="bi bi-link-45deg"></i> 
+                                <a href="#" class="text-decoration-none">www.ejemplo.com</a>
+                                <span class="mx-2">•</span>
+                                <i class="bi bi-calendar3"></i> Se unió en Noviembre de 2024
+                            </p>
+
+                            <p class="text-muted">
+                                Desarrollador Full Stack apasionado por Laravel, Vue.js y tecnologías web modernas. ☕ 💻
+=======
             <div class="col-12">
                 <!-- Portada y Avatar -->
                 <div class="card mb-4 shadow-sm border-0 overflow-hidden">
@@ -135,10 +171,22 @@
 
                             <p class="text-muted">
                                 {{ Auth::user()->bio ?? 'Este usuario aún no ha agregado una biografía.' }}
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
                             </p>
 
                             <div class="d-flex gap-4 mb-3">
                                 <div>
+<<<<<<< HEAD
+                                    <strong>156</strong>
+                                    <div class="text-muted small">Siguiendo</div>
+                                </div>
+                                <div>
+                                    <strong>342</strong>
+                                    <div class="text-muted small">Seguidores</div>
+                                </div>
+                                <div>
+                                    <strong>24</strong>
+=======
                                     <strong>{{ Auth::user()->seguidos_count ?? 0 }}</strong>
                                     <div class="text-muted small">Siguiendo</div>
                                 </div>
@@ -148,6 +196,7 @@
                                 </div>
                                 <div>
                                     <strong>{{ $publicaciones->total() ?? 0 }}</strong>
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
                                     <div class="text-muted small">Publicaciones</div>
                                 </div>
                             </div>
@@ -187,6 +236,63 @@
                 <div class="tab-content">
                     <!-- Publicaciones -->
                     <div class="tab-pane fade show active" id="posts" role="tabpanel" aria-labelledby="posts-tab">
+<<<<<<< HEAD
+                        <div class="card mb-3 shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="d-flex gap-3 mb-3">
+                                    <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=random" 
+                                         alt="{{ Auth::user()->name }}" class="rounded-circle flex-shrink-0" width="48" height="48">
+                                    <div class="flex-grow-1">
+                                        <strong>{{ Auth::user()->name }}</strong>
+                                        <small class="text-muted d-block">@{{ strtolower(str_replace(' ', '.', Auth::user()->name)) }} • Hace 2 días</small>
+                                    </div>
+                                    <button class="btn btn-sm btn-light">
+                                        <i class="bi bi-three-dots"></i>
+                                    </button>
+                                </div>
+                                <p class="card-text mb-3">Mi primer proyecto con Laravel y Vue.js se ve increíble. ¡El stack moderno es muy poderoso! 🚀</p>
+                                <div class="ratio ratio-16x9 mb-3 bg-secondary rounded" style="background: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500') center/cover;"></div>
+                                <div class="d-flex justify-content-between text-muted small">
+                                    <button class="btn btn-sm btn-light text-muted">
+                                        <i class="bi bi-heart"></i> 145
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-muted">
+                                        <i class="bi bi-chat"></i> 32
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-muted">
+                                        <i class="bi bi-share"></i> 8
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-3 shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="d-flex gap-3 mb-3">
+                                    <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=random" 
+                                         alt="{{ Auth::user()->name }}" class="rounded-circle flex-shrink-0" width="48" height="48">
+                                    <div class="flex-grow-1">
+                                        <strong>{{ Auth::user()->name }}</strong>
+                                        <small class="text-muted d-block">@{{ strtolower(str_replace(' ', '.', Auth::user()->name)) }} • Hace 1 semana</small>
+                                    </div>
+                                    <button class="btn btn-sm btn-light">
+                                        <i class="bi bi-three-dots"></i>
+                                    </button>
+                                </div>
+                                <p class="card-text mb-0">Aprendiendo sobre optimización de bases de datos y consultas SQL complejas. #Laravel #Database</p>
+                                <div class="d-flex justify-content-between text-muted small mt-3">
+                                    <button class="btn btn-sm btn-light text-muted">
+                                        <i class="bi bi-heart"></i> 87
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-muted">
+                                        <i class="bi bi-chat"></i> 12
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-muted">
+                                        <i class="bi bi-share"></i> 5
+                                    </button>
+                                </div>
+                            </div>
+=======
                         @forelse($publicaciones as $publicacion)
                             <div class="card mb-3 shadow-sm border-0">
                                 <div class="card-body">
@@ -228,6 +334,7 @@
                         
                         <div class="mt-4">
                             {{ $publicaciones->links() }}
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
                         </div>
                     </div>
 
@@ -288,6 +395,29 @@
 
                     <!-- Me gusta -->
                     <div class="tab-pane fade" id="likes" role="tabpanel" aria-labelledby="likes-tab">
+<<<<<<< HEAD
+                        <div class="card mb-3 shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="d-flex gap-3 mb-3">
+                                    <img src="https://ui-avatars.com/api/?name=María+López&background=random" 
+                                         alt="María López" class="rounded-circle flex-shrink-0" width="48" height="48">
+                                    <div class="flex-grow-1">
+                                        <strong>María López</strong>
+                                        <small class="text-muted d-block">@maria.lopez • Hace 3 horas</small>
+                                    </div>
+                                </div>
+                                <p class="card-text mb-0">Tips para mejorar tu CSS y rendimiento web. #WebDevelopment #Performance</p>
+                                <div class="d-flex justify-content-between text-muted small mt-3">
+                                    <button class="btn btn-sm btn-light text-muted">
+                                        <i class="bi bi-heart-fill text-danger"></i> 234
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-muted">
+                                        <i class="bi bi-chat"></i> 45
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+=======
                         @forelse($likedPosts as $likedPost)
                             <div class="card mb-3 shadow-sm border-0">
                                 <div class="card-body">
@@ -332,6 +462,7 @@
                                 {{ $likedPosts->links() }}
                             </div>
                         @endif
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
                     </div>
 
                     <!-- Media -->
@@ -348,6 +479,11 @@
                 </div>
             </div>
 
+<<<<<<< HEAD
+            <!-- Sidebar -->
+            @include('components.feed-sidebar')
+=======
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
         </div>
     </div>
 
