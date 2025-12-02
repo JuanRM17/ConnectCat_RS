@@ -13,7 +13,11 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('feed') }}">
+<<<<<<< HEAD
                 <i class="bi bi-chat-dots-fill text-primary"></i> ConnectCat
+=======
+                <img src="{{ asset('images/logo.png') }}" alt="ConnectCat" class="d-inline-block" style="height: 32px; margin-right: 8px;"> ConnectCat
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -305,9 +309,12 @@
                     </div>
                 </div>
             </div>
+<<<<<<< HEAD
 
             <!-- Sidebar -->
             @include('components.feed-sidebar')
+=======
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
         </div>
     </div>
 
@@ -346,6 +353,7 @@
         </div>
     </div>
 
+<<<<<<< HEAD
     <!-- Modal: Descargar Datos -->
     <div class="modal fade" id="downloadDataModal" tabindex="-1" aria-labelledby="downloadDataLabel" aria-hidden="true">
         <div class="modal-dialog">
@@ -368,6 +376,8 @@
         </div>
     </div>
 
+=======
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
     <!-- Modal: Desactivar Cuenta -->
     <div class="modal fade" id="deactivateModal" tabindex="-1" aria-labelledby="deactivateLabel" aria-hidden="true">
         <div class="modal-dialog">

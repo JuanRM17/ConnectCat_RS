@@ -10,9 +10,23 @@ Route::get('/', function () {
 
 
 // Simple demo view routes for the static pages added from HTML -> Blade
+<<<<<<< HEAD
 Route::view('/feed', 'feed')->name('feed');
 Route::view('/notifications', 'notifications')->name('notifications');
 Route::view('/messages', 'messages')->name('messages');
+=======
+use App\Http\Controllers\PostController;
+
+Route::get('/feed', [PostController::class, 'index'])->name('feed')->middleware('auth');
+Route::post('/posts', [PostController::class, 'store'])->name('posts.store')->middleware('auth');
+Route::view('/notifications', 'notifications')->name('notifications');
+use App\Http\Controllers\MessageController;
+
+// ...
+
+Route::get('/messages/{id?}', [MessageController::class, 'index'])->name('messages')->middleware('auth');
+Route::post('/messages', [MessageController::class, 'store'])->name('messages.store')->middleware('auth');
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
 Route::view('/settings', 'settings')->name('settings');
 Route::view('/chats', 'chats')->name('chats');
 Route::view('/search', 'search')->name('search');
@@ -26,6 +40,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+<<<<<<< HEAD
+=======
+    
+    // Follow system routes
+    Route::post('/users/{user}/follow', [\App\Http\Controllers\FollowController::class, 'store'])->name('users.follow');
+    Route::delete('/users/{user}/unfollow', [\App\Http\Controllers\FollowController::class, 'destroy'])->name('users.unfollow');
+    
+    // User search route
+    Route::get('/users/search', [\App\Http\Controllers\UserController::class, 'search'])->name('users.search');
+    
+    // Like/Unlike route
+    Route::post('/posts/{publicacion}/like', [\App\Http\Controllers\LikeController::class, 'toggle'])->name('posts.like');
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
 });
 
 require __DIR__.'/auth.php';

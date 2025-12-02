@@ -14,7 +14,11 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('feed') }}">
+<<<<<<< HEAD
                 <i class="bi bi-chat-dots-fill text-primary"></i> ConnectCat
+=======
+                <img src="{{ asset('images/logo.png') }}" alt="ConnectCat" class="d-inline-block" style="height: 32px; margin-right: 8px;"> ConnectCat
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -82,6 +86,7 @@
     <div class="container py-4">
         <div class="row">
             <!-- Contenido Principal del Perfil -->
+<<<<<<< HEAD
             <div class="col-lg-8">
                 <!-- Portada y Avatar -->
                 <div class="card mb-4 shadow-sm border-0 overflow-hidden">
@@ -112,10 +117,66 @@
 
                             <p class="text-muted">
                                 Desarrollador Full Stack apasionado por Laravel, Vue.js y tecnologías web modernas. ☕ 💻
+=======
+            <div class="col-12">
+                <!-- Portada y Avatar -->
+                <div class="card mb-4 shadow-sm border-0 overflow-hidden">
+                    <!-- Banner de portada -->
+                    @if(Auth::user()->foto_portada)
+                        <div style="height: 200px; background: url('{{ asset('storage/' . Auth::user()->foto_portada) }}') center/cover;">
+                        </div>
+                    @else
+                        <div style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    @endif
+                    
+                    <div class="card-body">
+                        @php
+                            $fullName = trim(Auth::user()->nombre . ' ' . (Auth::user()->apellido1 ?? '') . ' ' . (Auth::user()->apellido2 ?? ''));
+                            $username = Auth::user()->usuario ?? strtolower(str_replace(' ', '.', $fullName));
+                        @endphp
+                        
+                        <div class="d-flex justify-content-between align-items-start" style="margin-top: -100px; position: relative; z-index: 10;">
+                            @if(Auth::user()->foto_perfil)
+                                <img src="{{ asset('storage/' . Auth::user()->foto_perfil) }}" 
+                                     alt="{{ $fullName }}" class="rounded-circle border border-4 border-white" width="128" height="128" style="object-fit: cover;">
+                            @else
+                                <img src="https://ui-avatars.com/api/?name={{ urlencode($fullName) }}&background=random&size=128" 
+                                     alt="{{ $fullName }}" class="rounded-circle border border-4 border-white" width="128" height="128">
+                            @endif
+                            @if(Auth::id() === $user->id_usuario)
+                                <a href="{{ route('profile.edit') }}" class="btn btn-outline-primary rounded-pill">
+                                    <i class="bi bi-pencil"></i> Editar perfil
+                                </a>
+                            @else
+                                <x-follow-button :user="$user" />
+                            @endif
+                        </div>
+
+                        <div class="mt-3">
+                            <h2 class="mb-0 fw-bold">{{ $fullName }}</h2>
+                            <p class="text-muted mb-3">@{{ $username }}</p>
+                            
+                            <p class="mb-3">
+                                @if(isset(Auth::user()->location) && Auth::user()->location)
+                                    <i class="bi bi-geo-alt"></i> {{ Auth::user()->location }}
+                                    <span class="mx-2">•</span>
+                                @endif
+                                @if(isset(Auth::user()->website) && Auth::user()->website)
+                                    <i class="bi bi-link-45deg"></i> 
+                                    <a href="{{ Auth::user()->website }}" class="text-decoration-none" target="_blank">{{ parse_url(Auth::user()->website, PHP_URL_HOST) ?? Auth::user()->website }}</a>
+                                    <span class="mx-2">•</span>
+                                @endif
+                                <i class="bi bi-calendar3"></i> Se unió en {{ Auth::user()->created_at ? Auth::user()->created_at->locale('es')->isoFormat('MMMM [de] YYYY') : 'Noviembre de 2024' }}
+                            </p>
+
+                            <p class="text-muted">
+                                {{ Auth::user()->bio ?? 'Este usuario aún no ha agregado una biografía.' }}
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
                             </p>
 
                             <div class="d-flex gap-4 mb-3">
                                 <div>
+<<<<<<< HEAD
                                     <strong>156</strong>
                                     <div class="text-muted small">Siguiendo</div>
                                 </div>
@@ -125,6 +186,17 @@
                                 </div>
                                 <div>
                                     <strong>24</strong>
+=======
+                                    <strong>{{ Auth::user()->seguidos_count ?? 0 }}</strong>
+                                    <div class="text-muted small">Siguiendo</div>
+                                </div>
+                                <div>
+                                    <strong>{{ Auth::user()->seguidores_count ?? 0 }}</strong>
+                                    <div class="text-muted small">Seguidores</div>
+                                </div>
+                                <div>
+                                    <strong>{{ $publicaciones->total() ?? 0 }}</strong>
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
                                     <div class="text-muted small">Publicaciones</div>
                                 </div>
                             </div>
@@ -164,6 +236,7 @@
                 <div class="tab-content">
                     <!-- Publicaciones -->
                     <div class="tab-pane fade show active" id="posts" role="tabpanel" aria-labelledby="posts-tab">
+<<<<<<< HEAD
                         <div class="card mb-3 shadow-sm border-0">
                             <div class="card-body">
                                 <div class="d-flex gap-3 mb-3">
@@ -219,6 +292,49 @@
                                     </button>
                                 </div>
                             </div>
+=======
+                        @forelse($publicaciones as $publicacion)
+                            <div class="card mb-3 shadow-sm border-0">
+                                <div class="card-body">
+                                    <div class="d-flex gap-3 mb-3">
+                                        <x-user-avatar size="48" />
+                                        <div class="flex-grow-1">
+                                            <strong>{{ $fullName }}</strong>
+                                            <small class="text-muted d-block">@{{ $username }} • {{ $publicacion->fecha->diffForHumans() }}</small>
+                                        </div>
+                                        <button class="btn btn-sm btn-light">
+                                            <i class="bi bi-three-dots"></i>
+                                        </button>
+                                    </div>
+                                    <p class="card-text mb-3">{{ $publicacion->texto }}</p>
+                                    @if($publicacion->multimedia)
+                                        <div class="ratio ratio-16x9 mb-3 bg-secondary rounded" 
+                                             style="background: url('{{ asset('storage/' . $publicacion->multimedia) }}') center/cover;">
+                                        </div>
+                                    @endif
+                                    <div class="d-flex justify-content-between text-muted small">
+                                        <button class="btn btn-sm btn-light text-muted">
+                                            <i class="bi bi-heart"></i> {{ $publicacion->likes_count ?? 0 }}
+                                        </button>
+                                        <button class="btn btn-sm btn-light text-muted">
+                                            <i class="bi bi-chat"></i> {{ $publicacion->comentarios_count ?? 0 }}
+                                        </button>
+                                        <button class="btn btn-sm btn-light text-muted">
+                                            <i class="bi bi-share"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="alert alert-info text-center py-5">
+                                <i class="bi bi-info-circle display-6"></i>
+                                <p class="mt-3 mb-0">No has publicado nada aún</p>
+                            </div>
+                        @endforelse
+                        
+                        <div class="mt-4">
+                            {{ $publicaciones->links() }}
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
                         </div>
                     </div>
 
@@ -232,6 +348,7 @@
 
                     <!-- Me gusta -->
                     <div class="tab-pane fade" id="likes" role="tabpanel" aria-labelledby="likes-tab">
+<<<<<<< HEAD
                         <div class="card mb-3 shadow-sm border-0">
                             <div class="card-body">
                                 <div class="d-flex gap-3 mb-3">
@@ -253,6 +370,52 @@
                                 </div>
                             </div>
                         </div>
+=======
+                        @forelse($likedPosts as $likedPost)
+                            <div class="card mb-3 shadow-sm border-0">
+                                <div class="card-body">
+                                    <div class="d-flex gap-3 mb-3">
+                                        <x-user-avatar :user="$likedPost->usuario" size="48" />
+                                        <div class="flex-grow-1">
+                                            <strong>{{ $likedPost->usuario->name }}</strong>
+                                            <small class="text-muted d-block">@{{ $likedPost->usuario->usuario }} • {{ $likedPost->fecha->diffForHumans() }}</small>
+                                        </div>
+                                    </div>
+                                    <p class="card-text mb-3">{{ $likedPost->texto }}</p>
+                                    @if($likedPost->multimedia)
+                                        <div class="ratio ratio-16x9 mb-3 bg-secondary rounded" 
+                                             style="background: url('{{ asset('storage/' . $likedPost->multimedia) }}') center/cover;">
+                                        </div>
+                                    @endif
+                                    <div class="d-flex justify-content-between text-muted small">
+                                        <form action="{{ route('posts.like', $likedPost->id_publicacion) }}" method="POST" class="d-inline">
+                                            @csrf
+                                            <button type="submit" class="btn btn-sm btn-light text-danger">
+                                                <i class="bi bi-heart-fill"></i> {{ $likedPost->likes_count }}
+                                            </button>
+                                        </form>
+                                        <button class="btn btn-sm btn-light text-muted">
+                                            <i class="bi bi-chat"></i> {{ $likedPost->comentarios_count }}
+                                        </button>
+                                        <button class="btn btn-sm btn-light text-muted">
+                                            <i class="bi bi-share"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="alert alert-info text-center py-5">
+                                <i class="bi bi-heart display-6"></i>
+                                <p class="mt-3 mb-0">No has dado like a ninguna publicación aún</p>
+                            </div>
+                        @endforelse
+                        
+                        @if($likedPosts->hasPages())
+                            <div class="mt-4">
+                                {{ $likedPosts->links() }}
+                            </div>
+                        @endif
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
                     </div>
 
                     <!-- Media -->
@@ -269,8 +432,11 @@
                 </div>
             </div>
 
+<<<<<<< HEAD
             <!-- Sidebar -->
             @include('components.feed-sidebar')
+=======
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
         </div>
     </div>
 

@@ -113,7 +113,11 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
         <div class="container-fluid">
             <a class="navbar-brand fw-bold" href="{{ route('feed') }}">
+<<<<<<< HEAD
                 <i class="bi bi-chat-dots-fill text-primary"></i> ConnectCat
+=======
+                <img src="{{ asset('images/logo.png') }}" alt="ConnectCat" class="d-inline-block" style="height: 32px; margin-right: 8px;"> ConnectCat
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -198,6 +202,7 @@
             </div>
 
             <!-- Conversaciones -->
+<<<<<<< HEAD
             <div class="conversation-item active" onclick="selectConversation(this)">
                 <div class="d-flex align-items-center justify-content-between">
                     <div class="d-flex align-items-center gap-3 flex-grow-1">
@@ -295,12 +300,43 @@
                     </div>
                 </div>
             </div>
+=======
+            @forelse($seguidos as $seguido)
+                <div class="conversation-item {{ (isset($selectedUser) && $selectedUser->id_usuario == $seguido->id_usuario) ? 'active' : '' }}" 
+                     onclick="window.location.href='{{ route('messages', ['id' => $seguido->id_usuario]) }}'">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-3 flex-grow-1">
+                            <x-user-avatar :user="$seguido" size="48" />
+                            <div class="flex-grow-1 min-width-0">
+                                <div class="d-flex justify-content-between">
+                                    <strong class="d-block">{{ $seguido->name }}</strong>
+                                    <small class="text-muted">
+                                        {{-- Mostrar hora del último mensaje si existiera --}}
+                                    </small>
+                                </div>
+                                <small class="text-muted text-truncate d-block">
+                                    {{-- Mostrar último mensaje si existiera --}}
+                                    Haz clic para ver la conversación
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="no-conversation p-4 text-center">
+                    <i class="bi bi-people display-4 mb-3"></i>
+                    <p>No sigues a nadie aún.</p>
+                    <a href="{{ route('feed') }}" class="btn btn-primary btn-sm">Buscar personas</a>
+                </div>
+            @endforelse
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
         </div>
 
         <!-- Ventana de Chat -->
         <div class="chat-window">
             <!-- Encabezado del Chat -->
             <div class="chat-header d-flex justify-content-between align-items-center">
+<<<<<<< HEAD
                 <div class="d-flex align-items-center gap-3">
                     <button class="btn btn-sm btn-light d-lg-none" onclick="toggleConversationsList()">
                         <i class="bi bi-arrow-left"></i>
@@ -317,10 +353,34 @@
                         <i class="bi bi-info-circle"></i>
                     </button>
                 </div>
+=======
+                @if($selectedUser)
+                    <div class="d-flex align-items-center gap-3">
+                        <button class="btn btn-sm btn-light d-lg-none" onclick="toggleConversationsList()">
+                            <i class="bi bi-arrow-left"></i>
+                        </button>
+                        <x-user-avatar :user="$selectedUser" size="40" />
+                        <div>
+                            <h6 class="mb-0">{{ $selectedUser->name }}</h6>
+                            <small class="text-muted">@ {{ $selectedUser->usuario }}</small>
+                        </div>
+                    </div>
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-sm btn-light">
+                            <i class="bi bi-info-circle"></i>
+                        </button>
+                    </div>
+                @else
+                    <div class="d-flex align-items-center gap-3">
+                        <h6 class="mb-0">Selecciona una conversación</h6>
+                    </div>
+                @endif
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </div>
 
             <!-- Mensajes -->
             <div class="chat-messages">
+<<<<<<< HEAD
                 <div class="message-group received">
                     <div>
                         <div class="message-bubble received">
@@ -365,10 +425,38 @@
                         <div class="message-time">Ahora</div>
                     </div>
                 </div>
+=======
+                @if($selectedUser)
+                    @forelse($messages as $mensaje)
+                        <div class="message-group {{ $mensaje->id_emisor == Auth::id() ? 'sent' : 'received' }}">
+                            <div>
+                                <div class="message-bubble {{ $mensaje->id_emisor == Auth::id() ? 'sent' : 'received' }}">
+                                    {{ $mensaje->mensaje }}
+                                </div>
+                                <div class="message-time text-end">
+                                    {{ $mensaje->fecha ? $mensaje->fecha->format('H:i') : '' }}
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="text-center text-muted mt-5">
+                            <i class="bi bi-chat-dots display-4"></i>
+                            <p class="mt-3">No hay mensajes aún. ¡Saluda!</p>
+                        </div>
+                    @endforelse
+                @else
+                    <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+                        <i class="bi bi-chat-square-text display-1 mb-3"></i>
+                        <h4>Tus Mensajes</h4>
+                        <p>Selecciona una conversación para comenzar a chatear</p>
+                    </div>
+                @endif
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </div>
 
             <!-- Área de Entrada -->
             <div class="chat-input-area">
+<<<<<<< HEAD
                 <div class="input-group">
                     <button class="btn btn-light" type="button">
                         <i class="bi bi-paperclip"></i>
@@ -381,6 +469,38 @@
                         <i class="bi bi-send-fill"></i>
                     </button>
                 </div>
+=======
+                @if($selectedUser)
+                    <form action="{{ route('messages.store') }}" method="POST" class="input-group">
+                        @csrf
+                        <input type="hidden" name="id_receptor" value="{{ $selectedUser->id_usuario }}">
+                        
+                        <button class="btn btn-light" type="button">
+                            <i class="bi bi-paperclip"></i>
+                        </button>
+                        <input type="text" name="mensaje" class="form-control border" placeholder="Escribe un mensaje..." required autocomplete="off">
+                        <button class="btn btn-light" type="button">
+                            <i class="bi bi-emoji-smile"></i>
+                        </button>
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </form>
+                @else
+                    <div class="input-group">
+                        <button class="btn btn-light" type="button" disabled>
+                            <i class="bi bi-paperclip"></i>
+                        </button>
+                        <input type="text" class="form-control border" placeholder="Selecciona una conversación para escribir..." disabled>
+                        <button class="btn btn-light" type="button" disabled>
+                            <i class="bi bi-emoji-smile"></i>
+                        </button>
+                        <button class="btn btn-primary" type="button" disabled>
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </div>
+                @endif
+>>>>>>> 8f476746c28b318c9004d3fbffe9ee0a901a4f3a
             </div>
         </div>
     </div>
